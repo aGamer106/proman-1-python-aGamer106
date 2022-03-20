@@ -22,6 +22,29 @@
     z-index: 3;
 }
 
+.navbar-custom{
+    /*display: flex;*/
+    align-items: center;
+    width: 100%;
+}
+
+.navbar-left-button,
+.navbar-right-button{
+    margin: 5px;
+    display: inline-block;
+    background-color: rgba(154, 8, 8, 0.49);
+    color: #000000;
+    text-decoration: none;
+    padding: 5px;
+    border: solid 2px #e8e8e8;
+    border-radius: 30px;
+    font-size: 15px;
+}
+
+.navbar-right-button{
+    float: right;
+}
+
 body{
     min-width: 620px;
     background: #ddd url(http://cdn.backgroundhost.com/backgrounds/subtlepatterns/diagonal-noise.png);
