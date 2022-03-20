@@ -2,7 +2,10 @@ import os
 import psycopg2
 import psycopg2.extras
 
+import database_common
 
+
+@database_common.connection_handler
 def establish_connection(connection_data=None):
     """
     Create a database connection based on the :connection_data: parameter
@@ -25,6 +28,7 @@ def establish_connection(connection_data=None):
         return conn
 
 
+@database_common.connection_handler
 def get_connection_data(db_name=None):
     """
     Give back a properly formatted dictionary based on the environment variables values which are started
@@ -42,6 +46,7 @@ def get_connection_data(db_name=None):
     }
 
 
+@database_common.connection_handler
 def execute_select(statement, variables=None, fetchall=True):
     """
     Execute SELECT statement optionally parameterized.
@@ -58,3 +63,12 @@ def execute_select(statement, variables=None, fetchall=True):
             result_set = cursor.fetchall() if fetchall else cursor.fetchone()
     return result_set
 
+
+@database_common.connection_handler
+def check_info(cursor, info):
+    query = """
+        SELECT * FROM users
+        WHERE username = %(username)s
+        """
+    cursor.execute(query, info)
+    return cursor.fetchone()

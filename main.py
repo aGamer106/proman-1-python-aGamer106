@@ -48,7 +48,7 @@ def login_form():
             "username": request.form.get("username"),
             "password": request.form.get("password"),
         }
-        user = data_manager.establish_connection(info)
+        user = data_manager.check_info(info)
         if user:
             if cryptography.verify_password(info["password"], user["password"]):
                 session.update(
