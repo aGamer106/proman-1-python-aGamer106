@@ -1,12 +1,12 @@
 /* Bordered form */
 form {
-    border: 3px solid #f1f1f1;
+    border: 3px solid #000000;
     width: 100%;
     align-self: center;
-    background-color: #092f83;
+    background-color: #8b8f8b;
 }
 
-#login {
+#login-form {
     margin-top: 20%;
 }
 
