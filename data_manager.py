@@ -72,3 +72,11 @@ def check_info(cursor, info):
         """
     cursor.execute(query, info)
     return cursor.fetchone()
+
+
+@database_common.connection_handler
+def add_info_to_database(cursor, info):
+    cursor.execute(
+        "INSERT INTO users (username, password) VALUES (%(username)s, %(password)s);",
+        info,
+    )

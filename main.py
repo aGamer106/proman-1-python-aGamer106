@@ -64,6 +64,19 @@ def login_form():
     return render_template("login.html", message=message)
 
 
+@app.route("/register", methods=["GET", "POST"])
+def register_form():
+    if request.method == "POST":
+        data_manager.add_info_to_database(
+            {
+                "username": request.form.get("username"),
+                "password": cryptography.hash_password(request.form.get("password")),
+            }
+        )
+        return redirect(url_for("main_page"))
+    return render_template("register.html")
+
+
 @app.route("/logout")
 def logout():
     session.clear()

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create an account</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/background.css') }}">
+        <link href="{{ url_for('static', filename='css/login_form.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div id="background-div"><img src="{{ url_for('static', filename='background-login.jpg') }}" id="background"></div>
+    <div id="main-div">
+        <div id="login-div">
+            <form method="post" id="register_form">
+                {% if message %}
+                    <p>
+                        {{ message }}
+                    </p>
+                {% endif %}
+                <div class="imgcontainer">
+                    <img src="{{ url_for('static', filename='avatar-2.png') }}" alt="Avatar" class="avatar"
+                         width="180" height="180">
+                </div>
+                <label for="username">Enter an Email:</label>
+                    <input id="username" name="username" type="email" placeholder="Email address..." required><br>
+                <label for="password">Create a Password:</label>
+                    <input id="password" name="password" type="password" placeholder="Password..." required><br>
+                <button type="submit">Register!</button>
+                <p>Already have an account ? <a href="{{ url_for('login_form') }}">Log In</a></p>
+            </form>
+        </div>
+    </div>
+
+
+
+
+
+    
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#    <head>#}
+{#        <meta charset="UTF-8" />#}
+{#        <title>Create New Account</title>#}
+{#        <link#}
+{#            rel="stylesheet"#}
+{#            href="{{ url_for('static', filename='style/forms.css') }}"#}
+{#        />#}
+{#        <link#}
+{#            href="{{ url_for('static', filename='style/background.css') }}"#}
+{#            rel="stylesheet"#}
+{#        />#}
+{#    </head>#}
+{#    <body>#}
+{#        <img src="{{ url_for('static', filename='background-login.png') }}" id="background" />#}
+{#        <div>#}
+{#            <form method="post" id="register_form">#}
+{#                {% if message %}#}
+{#                    <p>{{ message }}</p>#}
+{#                {% endif %}#}
+{#                <div class="imgcontainer">#}
+{#                    <img#}
+{#                        src="{{ url_for('static', filename='avatar.png') }}"#}
+{#                        alt="Avatar"#}
+{#                        class="avatar"#}
+{#                    />#}
+{#                </div>#}
+{#                <label for="username">Enter an Email:</label>#}
+{#                <input#}
+{#                    name="username"#}
+{#                    type="email"#}
+{#                    placeholder="Username..."#}
+{#                    id="username"#}
+{#                />#}
+{#                <label for="password">Create a password:</label>#}
+{#                <input#}
+{#                    name="password"#}
+{#                    type="password"#}
+{#                    placeholder="Password..."#}
+{#                    id="password"#}
+{#                />#}
+{#                <button type="submit">Sign Up</button>#}
+{#                <div>#}
+{#                    <p style="color: #ffffff">#}
+{#                        Already have an account ?#}
+{#                        <a#}
+{#                            style="color: limegreen"#}
+{#                            href="{{ url_for('login_form') }}"#}
+{#                            >Login</a#}
+{#                        >#}
+{#                    </p>#}
+{#                </div>#}
+{#            </form>#}
+{#        </div>#}
+{#    </body>#}
+{#</html>#}
+
