@@ -1,5 +1,8 @@
-from flask import Flask, render_template, url_for
+from flask import Flask, render_template, url_for, request, redirect, session
 from dotenv import load_dotenv
+
+import cryptography
+import data_manager
 from util import json_response
 import mimetypes
 import queries
@@ -35,6 +38,30 @@ def get_cards_for_board(board_id: int):
     :param board_id: id of the parent board
     """
     return queries.get_cards_for_board(board_id)
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login_form():
+    message = None
+    if request.method == "POST":
+        info = {
+            "username": request.form.get("username"),
+            "password": request.form.get("password"),
+        }
+        user = data_manager.establish_connection(info)
+        if user:
+            if cryptography.verify_password(info["password"], user["password"]):
+                session.update(
+                    {
+                        "username": user["username"],
+                        "user_id": user["id"],
+                    }
+                )
+                return redirect(url_for("main_page"))
+            message = "Incorrect Password"
+        else:
+            message = "Incorrect Username."
+    return render_template("login.html", message=message)
 
 
 def main():
