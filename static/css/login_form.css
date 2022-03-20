@@ -6,6 +6,15 @@ form {
     background-color: #8b8f8b;
 }
 
+#main-div{
+    z-index: 2;
+}
+
+.avatar{
+    width: 100px;
+    height: 100px;
+}
+
 #login-form {
     margin-top: 20%;
 }

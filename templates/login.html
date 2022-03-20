@@ -4,24 +4,27 @@
     <meta charset="UTF-8">
     <title>Sign In</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='css/background.css') }}">
-        <link href="{{ url_for('static', filename='css/login-form.css') }}" rel="stylesheet">
+        <link href="{{ url_for('static', filename='css/login_form.css') }}" rel="stylesheet">
 </head>
 <body>
-    <img src="{{ url_for('static', filename='background-login.jpg') }}" id="background">
-<div>
-    <form method="post" id="login-form">
-        {% if message %}
-            <p>
-                {{ message }}
-            </p>
-        {% endif %}
-        <div class="imgcontainer">
-            <img src="{{ url_for('static', filename='avatar-2.png') }}" alt="Avatar" class="avatar">
+    <div id="background-div"><img src="{{ url_for('static', filename='background-login.jpg') }}" id="background"></div>
+    <div id="main-div">
+        <div id="login-div">
+            <form method="post" id="login-form">
+                {% if message %}
+                    <p>
+                        {{ message }}
+                    </p>
+                {% endif %}
+                <div class="imgcontainer">
+                    <img src="{{ url_for('static', filename='avatar-2.png') }}" alt="Avatar" class="avatar"
+                         width="180" height="180">
+                </div>
+                <label for="username">Email:</label>
+                    <input id="username" name="username" type="email" placeholder="Email address..." required><br>
+                <label for="password">Password:</label>
+                    <input id="password" name="password" type="password" placeholder="Password..." required><br>
+                <button type="submit">Sign In</button>
+            </form>
         </div>
-        <label for="username">Email:</label>
-            <input id="username" name="username" type="email" placeholder="Email address..." required><br>
-        <label for="password">Password:</label>
-            <input id="password" name="password" type="password" placeholder="Password..." required><br>
-        <button type="submit">Sign In</button>
-    </form>
-</div>
+    </div>
