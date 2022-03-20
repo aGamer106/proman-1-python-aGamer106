@@ -64,6 +64,12 @@ def login_form():
     return render_template("login.html", message=message)
 
 
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
+
+
 def main():
     app.run(debug=True)
 
