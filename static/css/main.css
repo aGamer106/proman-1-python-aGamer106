@@ -10,6 +10,18 @@
     --status-4: #085900;
 }
 
+.navbar-div{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #b0aeae;
+    opacity: 60%;
+    padding: 1px;
+    font-size: 25px;
+    z-index: 3;
+}
+
 body{
     min-width: 620px;
     background: #ddd url(http://cdn.backgroundhost.com/backgrounds/subtlepatterns/diagonal-noise.png);
