@@ -1,7 +1,13 @@
 import {boardsManager} from "./controller/boardsManager.js";
+import {dataHandler} from "./data/dataHandler";
 
 function init() {
-    boardsManager.loadBoards();
+    console.log("initiating")
+    boardsManager.loadBoards().then(result => {
+        console.log("loaded")
+        update_ui();
+        updateButton();
+    });
 }
 
 //dragging
@@ -21,6 +27,7 @@ const game = {
 };
 
 function update_ui() {
+    console.log("update ui")
     ui.cards = document.querySelectorAll(".card");
     ui.slots = document.querySelectorAll(".board-column");
     initDragEvents();
@@ -86,5 +93,15 @@ function handleDrop(e) {
 
 }
 
+function updateButton(){
+
+
+
+    console.log("update button")
+    document
+        .querySelectorAll(".card-remove")
+        .forEach(i => i.addEventListener('click',
+            ev => dataHandler.deleteCard(i.getAttribute("data-card-id"))));
+}
+
 init();
-update_ui();

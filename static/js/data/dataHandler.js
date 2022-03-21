@@ -27,6 +27,10 @@ export let dataHandler = {
     createNewCard: async function (cardTitle, boardId, statusId) {
         // creates new card, saves it and calls the callback function with its data
     },
+    deleteCard: async function (cardId){
+        document.getElementById("root").innerHTML += `<p>.</p>`;
+        return apiDelete(`/api/delete-card/${cardId}`)
+    }
 };
 
 export async function apiGet(url) {

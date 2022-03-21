@@ -174,3 +174,7 @@ section.board{
 .card:hover{
     opacity: 70%;
 }
+
+.board-add{
+    margin-left: 10px;
+}

@@ -88,6 +88,13 @@ def logout():
     return redirect(url_for("index"))
 
 
+@app.route('/api/delete-card/<card_id>', methods=['DELETE'])
+def delete_card(card_id):
+    data_manager.delete_card_from_board(card_id)
+
+
+
+
 def main():
     app.run(debug=True)
 
