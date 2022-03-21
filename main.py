@@ -18,7 +18,7 @@ def index():
     """
     This is a one-pager which shows all the boards and cards
     """
-    return render_template('index.html')
+    return render_template('index.html', username=session.get("username"))
 
 
 @app.route("/api/boards")
@@ -57,7 +57,7 @@ def login_form():
                         "user_id": user["id"],
                     }
                 )
-                return redirect(url_for("main_page"))
+                return redirect(url_for("index"))
             message = "Incorrect Password"
         else:
             message = "Incorrect Username."
@@ -67,13 +67,18 @@ def login_form():
 @app.route("/register", methods=["GET", "POST"])
 def register_form():
     if request.method == "POST":
-        data_manager.add_info_to_database(
-            {
-                "username": request.form.get("username"),
-                "password": cryptography.hash_password(request.form.get("password")),
-            }
-        )
-        return redirect(url_for("main_page"))
+        username = request.form.get('username')
+        user = data_manager.check_info({"username": username})
+        if not user:
+            data_manager.add_info_to_database(
+                {
+                    "username": username,
+                    "password": cryptography.hash_password(request.form.get("password")),
+                }
+            )
+            return redirect(url_for("index"))
+        else:
+            return render_template("register.html", message="User already exists.")
     return render_template("register.html")
 
 

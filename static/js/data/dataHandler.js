@@ -1,3 +1,7 @@
+const card = {
+    dragged: null,
+};
+
 export let dataHandler = {
     getBoards: async function () {
         return await apiGet("/api/boards");
@@ -25,23 +29,53 @@ export let dataHandler = {
     },
 };
 
-async function apiGet(url) {
-    let response = await fetch(url, {
-        method: "GET",
-    });
+export async function apiGet(url) {
+    let response = await fetch(url);
     if (response.ok) {
-        return await response.json();
+        let data = await response.json();
+        return data;
     }
 }
 
-async function apiPost(url, payload) {
+export async function apiPost(url, payload) {
+    let response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+    });
+    if (response.ok) {
+        let data = await response.json();
+        // console.log(data)
+        return data;
+    }
 }
 
-async function apiDelete(url) {
+export async function apiDelete(url, payload) {
+    let response = await fetch(url, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+    });
+    if (response.ok) {
+        let data = await response.json();
+        return data;
+    }
 }
 
-async function apiPut(url) {
-}
-
-async function apiPatch(url) {
+export async function apiPut(url, payload) {
+    let response = await fetch(url, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+    });
+    if (response.ok) {
+        let data = await response.json();
+        return data;
+    }
 }

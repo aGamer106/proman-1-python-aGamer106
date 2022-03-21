@@ -80,3 +80,17 @@ def add_info_to_database(cursor, info):
         "INSERT INTO users (username, password) VALUES (%(username)s, %(password)s);",
         info,
     )
+
+
+@database_common.connection_handler
+def delete_card_from_board(cursor, id):
+    query = """
+        DELETE FROM cards
+        WHERE id = %(id)s
+        """
+    cursor.execute(query, {"id": id})
+
+
+@database_common.connection_handler
+def check_database_email(cursor, username):
+    pass

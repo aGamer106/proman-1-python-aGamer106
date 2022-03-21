@@ -83,6 +83,10 @@ section.board{
     border-radius: 3px;
 }
 
+.board-add:hover{
+    opacity: 60%;
+}
+
 .board-header{
     height: 50px;
     background: #fff;
@@ -165,4 +169,8 @@ section.board{
 
 .card-title{
     padding-right: 16px;
+}
+
+.card:hover{
+    opacity: 70%;
 }
