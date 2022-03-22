@@ -4,19 +4,24 @@ import {domManager} from "../view/domManager.js";
 
 export let cardsManager = {
     loadCards: async function (boardId) {
+        alert("x");
         const cards = await dataHandler.getCardsByBoardId(boardId);
         for (let card of cards) {
             const cardBuilder = htmlFactory(htmlTemplates.card);
             const content = cardBuilder(card);
             domManager.addChild(`.board[data-board-id="${boardId}"]`, content);
-            domManager.addEventListener(
-                `.card[data-card-id="${card.id}"]`,
-                "click",
-                deleteButtonHandler
-            );
+            document.querySelectorAll('.card-remove')
+                .forEach(card => {
+                        card.addEventListener("click",
+                            deleteButtonHandler)
+                    }
+                );
         }
     },
 };
 
-function deleteButtonHandler(clickEvent) {
+function deleteButtonHandler(event) {
+    console.log(event.target);
 }
+
+alert("x")

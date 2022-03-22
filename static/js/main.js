@@ -94,9 +94,6 @@ function handleDrop(e) {
 }
 
 function updateButton(){
-
-
-
     console.log("update button")
     document
         .querySelectorAll(".card-remove")

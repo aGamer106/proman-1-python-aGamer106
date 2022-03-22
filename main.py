@@ -18,7 +18,7 @@ def index():
     """
     This is a one-pager which shows all the boards and cards
     """
-    return render_template('index.html', username=session.get("username"))
+    return render_template('design-2.html', username=session.get("username"))
 
 
 @app.route("/api/boards")
