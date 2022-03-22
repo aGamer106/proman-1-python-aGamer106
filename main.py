@@ -1,4 +1,4 @@
-from flask import Flask, render_template, url_for, request, redirect, session
+from flask import Flask, render_template, url_for, request, redirect, session, jsonify
 from dotenv import load_dotenv
 
 import cryptography
@@ -101,6 +101,11 @@ def main():
     # Serving the favicon
     with app.app_context():
         app.add_url_rule('/favicon.ico', redirect_to=url_for('static', filename='favicon/favicon.ico'))
+
+@app.route('/test/<id>')
+def test(id):
+    boards = data_manager.get_boards_by_id(id)
+    return jsonify(boards)
 
 
 if __name__ == '__main__':

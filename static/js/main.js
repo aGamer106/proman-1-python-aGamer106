@@ -1,6 +1,6 @@
-import {boardsManager} from "./controller/boardsManager.js";
-import {dataHandler} from "./data/dataHandler";
-
+// import {boardsManager} from "./controller/boardsManager.js";
+// import {dataHandler} from "./data/dataHandler.js";
+console.log('x');
 function init() {
     console.log("initiating")
     boardsManager.loadBoards().then(result => {
@@ -102,3 +102,9 @@ function updateButton(){
 }
 
 init();
+
+
+async fuction test(){
+    let response = await fetch(`/test/${id}`)
+    let boards = await response.json();
+}
